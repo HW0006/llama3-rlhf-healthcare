@@ -1,0 +1,310 @@
+<title>The Robot Who Learned to Look It Up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: a single notebook page (chalkboard in dark mode); each idea is one doodle plus two or three short sentences */
+:root {
+  --paper: #FDFDF9; --rule: #D6E4F2; --margin: #F2C2C2;
+  --ink: #2A2E39; --soft: #5E6573;
+  --blue: #2F6FD0; --green: #2C9455; --red: #D2463A; --yellow: #E9A91E; --purple: #7A5BC8;
+  --blue-fill: #DCE8FA; --green-fill: #DDF2E4; --red-fill: #FADEDA; --yellow-fill: #FCEFCB; --purple-fill: #E7E0F7;
+  --hand: "Patrick Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+  --title: "Caveat", "Patrick Hand", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1E2B27; --rule: #263832; --margin: #4A3434; --ink: #EEEEE4; --soft: #B5BDB6;
+  --blue: #84B2F5; --green: #7FD39C; --red: #F59284; --yellow: #F5CF6B; --purple: #BBA7F2;
+  --blue-fill: #29405A; --green-fill: #24443A; --red-fill: #4D302E; --yellow-fill: #4A4128; --purple-fill: #3A3354;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #1E2B27; --rule: #263832; --margin: #4A3434; --ink: #EEEEE4; --soft: #B5BDB6;
+  --blue: #84B2F5; --green: #7FD39C; --red: #F59284; --yellow: #F5CF6B; --purple: #BBA7F2;
+  --blue-fill: #29405A; --green-fill: #24443A; --red-fill: #4D302E; --yellow-fill: #4A4128; --purple-fill: #3A3354;
+  color-scheme: dark; }
+body {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
+  color: var(--ink); font-family: var(--hand); font-size: 20px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 760px; margin: 0 auto; padding-block: 40px 72px; display: grid; gap: 52px; position: relative; }
+h1, h2 { font-family: var(--title); font-weight: 700; margin: 0; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
+h2 { font-size: 2.2rem; color: var(--blue); }
+p { margin: 0; max-width: 60ch; }
+section, header { display: grid; gap: 14px; }
+.sub { color: var(--soft); font-size: 1.15rem; }
+mark { background: var(--yellow-fill); color: inherit; padding: 0 4px; border-radius: 3px; }
+.say { font-family: ui-monospace, Menlo, monospace; font-size: .8em; background: var(--blue-fill); padding: 1px 6px; border-radius: 4px; }
+.doodle { overflow-x: auto; }
+.doodle svg { display: block; width: 100%; min-width: 520px; height: auto; color: var(--ink); }
+svg text { font-family: var(--hand); fill: var(--ink); font-size: 17px; }
+svg .small { font-size: 14px; fill: var(--soft); }
+svg .big { font-family: var(--title); font-size: 26px; font-weight: 700; }
+svg .ink { stroke: var(--ink); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+svg .f-paper { fill: var(--paper); }
+svg .f-blue { fill: var(--blue-fill); } svg .f-green { fill: var(--green-fill); } svg .f-red { fill: var(--red-fill); }
+svg .f-yellow { fill: var(--yellow-fill); } svg .f-purple { fill: var(--purple-fill); }
+svg .s-blue { stroke: var(--blue); } svg .s-green { stroke: var(--green); } svg .s-red { stroke: var(--red); }
+svg .t-blue { fill: var(--blue); } svg .t-green { fill: var(--green); } svg .t-red { fill: var(--red); } svg .t-purple { fill: var(--purple); }
+svg .solid-ink { fill: var(--ink); }
+svg .solid-yellow { fill: var(--yellow); } svg .solid-green { fill: var(--green); } svg .solid-red { fill: var(--red); }
+svg .dash { stroke-dasharray: 8 6; }
+.grown-up { border-top: 2px dashed var(--rule); padding-top: 24px; color: var(--soft); font-size: 1rem; display: grid; gap: 8px; }
+.grown-up b { color: var(--ink); font-weight: normal; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; }
+</style>
+
+<!-- shared "pencil wobble" filter for the doodles -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="3.2"/>
+  </filter>
+</svg>
+
+<main>
+  <header>
+    <h1>The Robot Who Learned to Look It Up</h1>
+    <p class="sub">What this computer program does, explained with doodles.</p>
+  </header>
+
+  <!-- 1 -->
+  <section>
+    <h2>1. The job</h2>
+    <p>Nurses at a hospital have lots of rules to follow. A small computer helper, our robot, answers their questions. But the robot <mark>doesn't remember the rules</mark>. They're kept in 6 rule books on a shelf.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 250" role="img" aria-label="A nurse asks the robot what to do if a patient might fall. The robot doesn't remember. Six rule books sit on a shelf.">
+        <g filter="url(#wob)">
+          <!-- nurse -->
+          <circle cx="80" cy="110" r="24" class="ink f-paper"/>
+          <path d="M60,92 L100,92 L96,80 L64,80 Z" class="ink f-paper"/>
+          <path d="M80,82 v8 M76,86 h8" class="ink s-red"/>
+          <circle cx="72" cy="108" r="2" class="solid-ink"/><circle cx="88" cy="108" r="2" class="solid-ink"/>
+          <path d="M72,119 q8,6 16,0" class="ink"/>
+          <path d="M52,212 L60,140 L100,140 L108,212 Z" class="ink f-blue"/>
+          <!-- speech bubble -->
+          <path d="M120,24 h210 a12,12 0 0 1 12,12 v44 a12,12 0 0 1 -12,12 h-170 l-28,22 l6,-22 h-18 a12,12 0 0 1 -12,-12 v-44 a12,12 0 0 1 12,-12 z" class="ink f-paper"/>
+          <!-- robot -->
+          <line x1="410" y1="62" x2="410" y2="82" class="ink"/><circle cx="410" cy="56" r="6" class="ink solid-yellow"/>
+          <rect x="380" y="82" width="60" height="50" rx="8" class="ink f-purple"/>
+          <circle cx="398" cy="104" r="6" class="ink f-paper"/><circle cx="422" cy="104" r="6" class="ink f-paper"/>
+          <path d="M398,121 h24" class="ink"/>
+          <rect x="385" y="138" width="50" height="62" rx="6" class="ink f-purple"/>
+          <path d="M392,212 v-12 M428,212 v-12" class="ink"/>
+          <!-- thought bubbles -->
+          <circle cx="455" cy="70" r="4" class="ink f-paper"/><circle cx="466" cy="56" r="6" class="ink f-paper"/>
+          <ellipse cx="470" cy="28" rx="44" ry="20" class="ink f-paper"/>
+          <!-- shelf with 6 books -->
+          <rect x="500" y="120" width="18" height="80" class="ink f-red"/>
+          <rect x="520" y="110" width="18" height="90" class="ink f-blue"/>
+          <rect x="540" y="125" width="18" height="75" class="ink f-green"/>
+          <rect x="560" y="105" width="18" height="95" class="ink f-yellow"/>
+          <rect x="580" y="118" width="18" height="82" class="ink f-purple"/>
+          <rect x="600" y="112" width="18" height="88" class="ink f-red"/>
+          <path d="M494,202 h130" class="ink"/>
+        </g>
+        <text x="225" y="54" text-anchor="middle">What do we do if a</text>
+        <text x="225" y="76" text-anchor="middle">patient might fall?</text>
+        <text x="470" y="34" text-anchor="middle">Hmm… ??</text>
+        <text x="410" y="236" text-anchor="middle" class="small">the robot</text>
+        <text x="80" y="236" text-anchor="middle" class="small">a nurse</text>
+        <text x="559" y="236" text-anchor="middle" class="small">6 rule books</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2>2. How the robot answers</h2>
+    <p>The robot takes turns, like a game. First it says what to look for: <span class="say">SEARCH: fall risk</span>. A helper hands it the right book. Then it answers using words from the book: <span class="say">ANSWER: Screen, Assess, and Intervene</span>.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 220" role="img" aria-label="Three steps: the robot asks to search for fall risk, a book opens to the fall rules, and the robot answers Screen, Assess, and Intervene.">
+        <g filter="url(#wob)">
+          <!-- step 1 note -->
+          <rect x="20" y="50" width="160" height="80" rx="6" class="ink f-yellow"/>
+          <!-- arrow 1 -->
+          <path d="M190,90 h50 M228,80 l12,10 l-12,10" class="ink"/>
+          <!-- step 2 open book -->
+          <path d="M260,60 q55,-14 95,8 v92 q-40,-22 -95,-8 z" class="ink f-paper"/>
+          <path d="M355,68 q40,-22 95,-8 v92 q-55,-14 -95,8 z" class="ink f-paper"/>
+          <path d="M276,82 h60 M276,98 h60 M276,114 h50 M370,82 h60 M370,98 h60 M370,114 h48" class="ink" style="stroke-width:1.4;opacity:.5"/>
+          <!-- arrow 2 -->
+          <path d="M460,90 h40 M488,80 l12,10 l-12,10" class="ink"/>
+          <!-- step 3 robot mini with bubble -->
+          <rect x="530" y="96" width="44" height="38" rx="6" class="ink f-purple"/>
+          <circle cx="544" cy="113" r="4" class="ink f-paper"/><circle cx="560" cy="113" r="4" class="ink f-paper"/>
+          <path d="M545,125 q7,5 14,0" class="ink"/>
+          <rect x="530" y="138" width="44" height="40" rx="5" class="ink f-purple"/>
+          <path d="M510,20 h118 a10,10 0 0 1 10,10 v40 a10,10 0 0 1 -10,10 h-60 l-14,16 l0,-16 h-44 a10,10 0 0 1 -10,-10 v-40 a10,10 0 0 1 10,-10 z" class="ink f-green"/>
+        </g>
+        <text x="100" y="40" text-anchor="middle" class="big t-blue">1</text>
+        <text x="100" y="84" text-anchor="middle">SEARCH:</text>
+        <text x="100" y="108" text-anchor="middle">fall risk</text>
+        <text x="355" y="40" text-anchor="middle" class="big t-blue">2</text>
+        <text x="355" y="190" text-anchor="middle">the Falls book opens</text>
+        <text x="569" y="44" text-anchor="middle">Screen, Assess,</text>
+        <text x="569" y="64" text-anchor="middle">and Intervene!</text>
+        <text x="569" y="206" text-anchor="middle" class="big t-blue">3</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2>3. How it earns points</h2>
+    <p>After every answer, the program gives the robot points, like a score in a game. That's how the robot knows if it did well.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 230" role="img" aria-label="Three ways to score: a right and short answer earns the most points, picking the right book earns a few points, and making things up loses points.">
+        <g filter="url(#wob)">
+          <rect x="10" y="20" width="196" height="190" rx="10" class="ink f-green"/>
+          <rect x="222" y="20" width="196" height="190" rx="10" class="ink f-blue"/>
+          <rect x="434" y="20" width="196" height="190" rx="10" class="ink f-red"/>
+          <!-- star -->
+          <path d="M108,46 l12,26 l28,3 l-21,19 l6,28 l-25,-14 l-25,14 l6,-28 l-21,-19 l28,-3 z" class="ink solid-yellow"/>
+          <!-- book with check -->
+          <rect x="296" y="50" width="48" height="64" rx="4" class="ink f-yellow"/>
+          <path d="M306,84 l10,12 l20,-24" class="ink s-green" style="stroke-width:4"/>
+          <!-- made-up bubble crossed out -->
+          <path d="M500,52 h68 a10,10 0 0 1 10,10 v32 a10,10 0 0 1 -10,10 h-40 l-12,14 v-14 h-16 a10,10 0 0 1 -10,-10 v-32 a10,10 0 0 1 10,-10 z" class="ink f-paper"/>
+          <path d="M494,46 l90,76 M584,46 l-90,76" class="ink s-red" style="stroke-width:4"/>
+        </g>
+        <text x="534" y="84" text-anchor="middle">blah?</text>
+        <text x="108" y="150" text-anchor="middle">Right answer,</text>
+        <text x="108" y="172" text-anchor="middle">nice and short</text>
+        <text x="108" y="200" text-anchor="middle" class="big t-green">+ lots</text>
+        <text x="320" y="150" text-anchor="middle">Opened the</text>
+        <text x="320" y="172" text-anchor="middle">right book</text>
+        <text x="320" y="200" text-anchor="middle" class="big t-blue">+ a little</text>
+        <text x="532" y="150" text-anchor="middle">Made up words</text>
+        <text x="532" y="172" text-anchor="middle">not in any book</text>
+        <text x="532" y="200" text-anchor="middle" class="big t-red">− points</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2>4. Catching cheaters first</h2>
+    <p>Robots are sneaky. If there's a lazy way to get points, they'll find it. So before any practice, we tested two cheating robots. With the <mark>old scoring</mark>, the "shout every word" robot got full points, the same as the honest one! The <mark>new scoring</mark> catches both cheaters.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 320" role="img" aria-label="Bar chart. Old scoring: honest robot 1.0, read-the-whole-book robot 0.9, shout-every-word robot 1.0. New scoring: honest robot 1.2, read-the-whole-book robot 0.3, shout-every-word robot minus 0.5.">
+        <g filter="url(#wob)">
+          <!-- zero line: y=200; 100px per point -->
+          <path d="M10,200 h295 M330,200 h300" class="ink"/>
+          <!-- old -->
+          <rect x="30" y="100" width="60" height="100" class="ink f-green"/>
+          <rect x="125" y="110" width="60" height="90" class="ink f-red"/>
+          <rect x="220" y="100" width="60" height="100" class="ink f-red"/>
+          <!-- new -->
+          <rect x="340" y="79" width="60" height="121" class="ink f-green"/>
+          <rect x="435" y="170" width="60" height="30" class="ink f-red"/>
+          <rect x="530" y="200" width="60" height="48" class="ink f-red"/>
+          <!-- circle around the tie -->
+          <ellipse cx="155" cy="64" rx="130" ry="20" class="ink s-red dash"/>
+        </g>
+        <text x="165" y="26" text-anchor="middle" class="big">Old scoring</text>
+        <text x="475" y="26" text-anchor="middle" class="big">New scoring</text>
+        <text x="155" y="70" text-anchor="middle" class="t-red">Uh oh, a tie!</text>
+        <text x="60" y="94" text-anchor="middle">1.0</text>
+        <text x="155" y="104" text-anchor="middle">0.9</text>
+        <text x="250" y="94" text-anchor="middle">1.0</text>
+        <text x="370" y="72" text-anchor="middle">1.2 ★</text>
+        <text x="465" y="164" text-anchor="middle">0.3</text>
+        <text x="560" y="268" text-anchor="middle">−0.5</text>
+        <text x="60" y="222" text-anchor="middle" class="small">honest</text>
+        <text x="155" y="222" text-anchor="middle" class="small">reads whole</text>
+        <text x="155" y="240" text-anchor="middle" class="small">book aloud</text>
+        <text x="250" y="222" text-anchor="middle" class="small">shouts every</text>
+        <text x="250" y="240" text-anchor="middle" class="small">word it knows</text>
+        <text x="370" y="222" text-anchor="middle" class="small">honest</text>
+        <text x="465" y="222" text-anchor="middle" class="small">reads whole</text>
+        <text x="465" y="240" text-anchor="middle" class="small">book aloud</text>
+        <text x="560" y="296" text-anchor="middle" class="small">shouts every word</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2>5. Practice: try 6 times, compare</h2>
+    <p>For each question, the robot answers 6 times, a little differently each time. Then it compares the 6 scores to their own average, like comparing a test to the class average. <span style="color:var(--green)">Better than average: do more of that.</span> <span style="color:var(--red)">Worse than average: do less of that.</span></p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 260" role="img" aria-label="Six tries with scores 1.2, 1.2, 0.6, 0.3, 0.1 and minus 0.5. The average is 0.5. Tries above the average get a green up arrow, tries below get a red down arrow.">
+        <g filter="url(#wob)">
+          <!-- average line at 0.48 -> y=132 (0 at y=170, 80px per point) -->
+          <path d="M40,132 h580" class="ink dash" style="stroke:var(--purple)"/>
+          <!-- up arrows -->
+          <path d="M80,132 V82 M70,94 l10,-12 l10,12" class="ink s-green" style="stroke-width:3.5"/>
+          <path d="M170,132 V82 M160,94 l10,-12 l10,12" class="ink s-green" style="stroke-width:3.5"/>
+          <path d="M260,132 V128" class="ink s-green" style="stroke-width:3.5"/>
+          <!-- down arrows -->
+          <path d="M350,132 V148 M340,138 l10,12 l10,-12" class="ink s-red" style="stroke-width:3.5"/>
+          <path d="M440,132 V164 M430,154 l10,12 l10,-12" class="ink s-red" style="stroke-width:3.5"/>
+          <path d="M530,132 V212 M520,202 l10,12 l10,-12" class="ink s-red" style="stroke-width:3.5"/>
+          <!-- dots -->
+          <circle cx="80" cy="74" r="9" class="ink solid-green"/>
+          <circle cx="170" cy="74" r="9" class="ink solid-green"/>
+          <circle cx="260" cy="122" r="9" class="ink solid-green"/>
+          <circle cx="350" cy="146" r="9" class="ink solid-red"/>
+          <circle cx="440" cy="162" r="9" class="ink solid-red"/>
+          <circle cx="530" cy="210" r="9" class="ink solid-red"/>
+        </g>
+        <text x="614" y="124" text-anchor="end" class="t-purple">average 0.5</text>
+        <text x="80" y="54" text-anchor="middle">1.2</text>
+        <text x="170" y="54" text-anchor="middle">1.2</text>
+        <text x="260" y="104" text-anchor="middle">0.6</text>
+        <text x="372" y="152">0.3</text>
+        <text x="462" y="168">0.1</text>
+        <text x="552" y="216">−0.5</text>
+        <text x="80" y="246" text-anchor="middle" class="small">try 1</text>
+        <text x="170" y="246" text-anchor="middle" class="small">try 2</text>
+        <text x="260" y="246" text-anchor="middle" class="small">try 3</text>
+        <text x="350" y="246" text-anchor="middle" class="small">try 4</text>
+        <text x="440" y="246" text-anchor="middle" class="small">try 5</text>
+        <text x="530" y="246" text-anchor="middle" class="small">try 6</text>
+      </svg>
+    </div>
+    <p>It does this again and again: 40 rounds, 4 questions per round. One more rule keeps it safe: it may only <mark>change a little each round</mark>, so it doesn't forget how to talk normally.</p>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <h2>6. The report card</h2>
+    <p>At the end, the robot takes a test with <mark>13 questions it never practiced</mark>. It takes the same test before practice too, so we can see what changed.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 270" role="img" aria-label="A report card with five checks: right answer, found the right book, didn't make things up, gave an answer, not too wordy.">
+        <g filter="url(#wob)">
+          <rect x="150" y="14" width="340" height="242" rx="8" class="ink f-paper"/>
+          <path d="M170,58 h300" class="ink"/>
+          <rect x="176" y="76" width="20" height="20" class="ink"/>
+          <rect x="176" y="112" width="20" height="20" class="ink"/>
+          <rect x="176" y="148" width="20" height="20" class="ink"/>
+          <rect x="176" y="184" width="20" height="20" class="ink"/>
+          <rect x="176" y="220" width="20" height="20" class="ink"/>
+          <path d="M179,86 l6,7 l12,-16 M179,122 l6,7 l12,-16 M179,158 l6,7 l12,-16 M179,194 l6,7 l12,-16 M179,230 l6,7 l12,-16" class="ink s-green" style="stroke-width:3"/>
+          <!-- little robot peeking -->
+          <rect x="520" y="150" width="56" height="46" rx="8" class="ink f-purple"/>
+          <circle cx="538" cy="170" r="5" class="ink f-paper"/><circle cx="558" cy="170" r="5" class="ink f-paper"/>
+          <path d="M538,184 q10,8 20,0" class="ink"/>
+          <rect x="526" y="200" width="44" height="44" rx="6" class="ink f-purple"/>
+        </g>
+        <text x="320" y="46" text-anchor="middle" class="big">Robot's Report Card</text>
+        <text x="210" y="92">Got the right answer?</text>
+        <text x="210" y="128">Found the right book?</text>
+        <text x="210" y="164">Didn't make things up?</text>
+        <text x="210" y="200">Actually gave an answer?</text>
+        <text x="210" y="236">Not too wordy?</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>The big idea</h2>
+    <p>Don't guess. <mark>Look it up, then answer.</mark> This program teaches a computer to do that by giving it points, catching its cheating tricks, and letting it practice.</p>
+  </section>
+
+  <footer class="grown-up">
+    <p><b>For grown-ups:</b> this explains <span class="say">grpo_policy_agent.ipynb</span>. It trains Qwen2.5-0.5B with GRPO (group-relative policy optimization) on multi-turn tool-use episodes. The reward is answer F1 + 0.3 × right document − 0.5 × ungrounded words − 0.2 if there's no answer. The red-team numbers in section 4 come from the notebook's Step 4 run. Section 5 shows one example group. The "change a little" rule is the KL penalty against the base model.</p>
+  </footer>
+</main>
