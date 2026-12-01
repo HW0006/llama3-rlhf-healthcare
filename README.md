@@ -16,8 +16,8 @@ Both run on a free Colab T4 GPU.
 
 ## Explainers
 
-- `grpo_explainer.html`: a hand-drawn, kid-friendly walkthrough of the GRPO notebook.
-- `grpo_explainer_technical.html`: a technical walkthrough with diagrams.
+- [Kid-friendly explainer](https://hw0006.github.io/llama3-rlhf-healthcare/grpo_explainer.html) (`grpo_explainer.html`): a hand-drawn, kid-friendly walkthrough of the GRPO notebook.
+- [Technical explainer](https://hw0006.github.io/llama3-rlhf-healthcare/grpo_explainer_technical.html) (`grpo_explainer_technical.html`): a technical walkthrough with diagrams.
 
 ## Caveat
 
