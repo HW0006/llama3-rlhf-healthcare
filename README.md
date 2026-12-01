@@ -17,13 +17,20 @@ Follow-on to [llama3-finetune-qa](https://github.com/HW0006/llama3-finetune-qa).
   - timeouts, retries and per-episode time budgets with cancel scopes
   - error propagation without orphaned tasks
   - an actor/learner pipeline over memory channels, and the policy staleness it creates
+- [`numpy_rl_from_scratch.ipynb`](numpy_rl_from_scratch.ipynb): the same policy-gradient ideas in plain NumPy, small enough to see every number. A 5×5 gridworld with no PyTorch, Gym or autograd. It covers:
+  - a vectorized environment (256 robots stepped with array ops)
+  - REINFORCE with a hand-derived, finite-difference-checked gradient
+  - no baseline vs. a value baseline vs. the GRPO group baseline, with gradient noise measured
+  - a local optimum (the policy learns to hide) and an entropy-bonus fix
+  - value iteration and `np.linalg.solve` to grade learned policies against the optimum
 
-The DPO and GRPO notebooks run on a free Colab T4 GPU. The Trio notebook needs no GPU; its speed-ups are measured against simulated latency, not real model throughput.
+The DPO and GRPO notebooks run on a free Colab T4 GPU. The Trio and NumPy notebooks need no GPU. The Trio speed-ups are measured against simulated latency, not real model throughput. The NumPy notebook runs in about 12 seconds on a laptop CPU.
 
 ## Explainers
 
 - [Kid-friendly explainer](https://hw0006.github.io/llama3-rlhf-healthcare/grpo_explainer.html) (`grpo_explainer.html`): a hand-drawn, kid-friendly walkthrough of the GRPO notebook.
 - [Trio kid-friendly explainer](https://hw0006.github.io/llama3-rlhf-healthcare/trio_explainer.html) (`trio_explainer.html`): a hand-drawn walkthrough of the Trio notebook.
+- [NumPy RL kid-friendly explainer](https://hw0006.github.io/llama3-rlhf-healthcare/numpy_rl_explainer.html) (`numpy_rl_explainer.html`): a hand-drawn walkthrough of the NumPy notebook.
 - [Technical explainer](https://hw0006.github.io/llama3-rlhf-healthcare/grpo_explainer_technical.html) (`grpo_explainer_technical.html`): a technical walkthrough with diagrams.
 
 ## Caveat
