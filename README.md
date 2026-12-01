@@ -11,12 +11,19 @@ Follow-on to [llama3-finetune-qa](https://github.com/HW0006/llama3-finetune-qa).
   - token masking for credit assignment
   - an eval harness run before and after training
   - an optional naive-reward ablation
+- [`trio_concurrent_rollouts.ipynb`](trio_concurrent_rollouts.ipynb): the systems side. It runs the GRPO agent's rollouts concurrently with [Trio](https://trio.readthedocs.io) against a simulated inference server. It covers:
+  - nurseries (structured concurrency) for a whole GRPO batch
+  - `CapacityLimiter` for server rate limits
+  - timeouts, retries and per-episode time budgets with cancel scopes
+  - error propagation without orphaned tasks
+  - an actor/learner pipeline over memory channels, and the policy staleness it creates
 
-Both run on a free Colab T4 GPU.
+The DPO and GRPO notebooks run on a free Colab T4 GPU. The Trio notebook needs no GPU; its speed-ups are measured against simulated latency, not real model throughput.
 
 ## Explainers
 
 - [Kid-friendly explainer](https://hw0006.github.io/llama3-rlhf-healthcare/grpo_explainer.html) (`grpo_explainer.html`): a hand-drawn, kid-friendly walkthrough of the GRPO notebook.
+- [Trio kid-friendly explainer](https://hw0006.github.io/llama3-rlhf-healthcare/trio_explainer.html) (`trio_explainer.html`): a hand-drawn walkthrough of the Trio notebook.
 - [Technical explainer](https://hw0006.github.io/llama3-rlhf-healthcare/grpo_explainer_technical.html) (`grpo_explainer_technical.html`): a technical walkthrough with diagrams.
 
 ## Caveat
